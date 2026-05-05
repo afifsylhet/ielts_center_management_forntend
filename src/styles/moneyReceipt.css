@@ -1,0 +1,256 @@
+/* Money Receipt Print Styles */
+
+/* General Print Styles */
+@media print {
+    /* Hide everything by default */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the printable area */
+    #printable-money-receipt,
+    #printable-money-receipt * {
+        visibility: visible;
+    }
+
+    /* Position the printable area */
+    #printable-money-receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        margin: 0;
+        padding: 10mm;
+        box-shadow: none !important;
+    }
+
+    /* Hide non-printable elements */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Page settings */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    /* Ensure no page breaks inside important elements */
+    table, .payment-section, .schedule-section {
+        page-break-inside: avoid;
+    }
+
+    /* Print colors */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Remove shadows and transitions for print */
+    * {
+        box-shadow: none !important;
+        transition: none !important;
+    }
+}
+
+/* Screen Styles for Money Receipt */
+@media screen {
+    #printable-money-receipt {
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 10mm;
+        min-height: 297mm;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background: white;
+    }
+}
+
+/* Money Receipt Specific Styles */
+.money-receipt-header {
+    border-bottom: 3px solid #000;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.money-receipt-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0 10px;
+    color: #000;
+    letter-spacing: 2px;
+}
+
+.receipt-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.receipt-info-table td,
+.receipt-info-table th {
+    padding: 8px;
+    border: 1px solid #000;
+}
+
+.receipt-info-table .label {
+    font-weight: 600;
+    background-color: #f5f5f5;
+}
+
+.payment-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.payment-table td {
+    padding: 8px;
+    border: 1px solid #000;
+}
+
+.payment-highlight {
+    background-color: #e8f4f8;
+    font-weight: bold;
+}
+
+.payment-paid {
+    background-color: #d4edda;
+    font-weight: bold;
+    color: #155724;
+}
+
+.payment-due {
+    background-color: #f8d7da;
+    font-weight: bold;
+    color: #721c24;
+}
+
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    font-size: 12px;
+}
+
+.material-item {
+    padding: 5px 10px;
+    border: 1px solid #000;
+    background-color: #d4edda;
+    text-align: center;
+    border-radius: 3px;
+}
+
+.gift-item {
+    padding: 5px 15px;
+    border: 1px solid #000;
+    background-color: #fff3cd;
+    border-radius: 3px;
+    display: inline-block;
+    margin: 4px;
+}
+
+.signature-section {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.signature-line {
+    text-align: center;
+    width: 200px;
+    border-top: 2px solid #000;
+    padding-top: 5px;
+    margin-top: 60px;
+}
+
+/* Checkbox styles for class days */
+.class-day-badge {
+    display: inline-block;
+    margin: 2px 5px 2px 0;
+    padding: 3px 10px;
+    border: 1px solid #333;
+    border-radius: 3px;
+    background-color: #e9ecef;
+}
+
+/* Amount in words box */
+.amount-words {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #000;
+    background-color: #fffbf0;
+    font-size: 12px;
+}
+
+/* Terms and conditions box */
+.terms-box {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #000;
+    background-color: #f8f9fa;
+    font-size: 11px;
+}
+
+/* Footer */
+.receipt-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+/* Logo placeholders */
+.logo-placeholder {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #999;
+}
+
+/* Section headers */
+.section-header {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 5px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    #printable-money-receipt {
+        padding: 5mm;
+    }
+    
+    .materials-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .signature-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .signature-line {
+        margin-bottom: 30px;
+    }
+}
+
+/* Ensure proper text rendering */
+.money-receipt-text {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    line-height: 1.5;
+}
+
+/* Bengali/Bangla text support */
+.bengali-text {
+    font-family: 'SolaimanLipi', 'Kalpurush', 'Arial Unicode MS', sans-serif;
+    line-height: 1.8;
+}
